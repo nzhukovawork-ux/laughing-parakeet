@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>BrightSmile Dental — Schedule</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --primary: #0066CC;
+    --primary-hover: #0052A3;
+    --primary-soft: #E8F1FB;
+
+    --bg: #FFFFFF;
+    --sidebar-bg: #F8FAFC;
+    --border: #E5E9F0;
+    --border-strong: #CBD5E1;
+    --border-soft: #EEF2F7;
+
+    --text: #0F172A;
+    --text-secondary: #475569;
+    --text-tertiary: #94A3B8;
+
+    --red: #E11D48;
+    --red-soft: rgba(225, 29, 72, 0.16);
+
+    /* Appointment palettes — pastel bg, saturated border, deep text */
+    --apt-green-bg: #ECFDF5;
+    --apt-green-border: #10B981;
+    --apt-green-text: #065F46;
+
+    --apt-purple-bg: #F4F2FF;
+    --apt-purple-border: #8B5CF6;
+    --apt-purple-text: #5B21B6;
+
+    --apt-orange-bg: #FFF4ED;
+    --apt-orange-border: #F97316;
+    --apt-orange-text: #9A3412;
+
+    --apt-blue-bg: #EEF4FF;
+    --apt-blue-border: #3B82F6;
+    --apt-blue-text: #1D4ED8;
+
+    --apt-teal-bg: #ECFDFB;
+    --apt-teal-border: #14B8A6;
+    --apt-teal-text: #115E59;
+
+    --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 1px 3px rgba(15, 23, 42, 0.04);
+    --shadow-btn: 0 1px 2px rgba(15, 23, 42, 0.06);
+  }
+
+  html, body {
+    height: 100%;
+    background: var(--bg);
+  }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    color: var(--text);
+    font-size: 14px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  button { font-family: inherit; cursor: pointer; }
+
+  /* ============ HEADER ============ */
+  header {
+    height: 64px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 24px;
+    background: var(--bg);
+    position: sticky;
+    top: 0;
+    z-index: 20;
+  }
+
+  .h-left {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    color: var(--text);
+  }
+
+  .logo-mark {
+    width: 32px;
+    height: 32px;
+    background: linear-gradient(135deg, #0066CC 0%, #4DA3FF 100%);
+    border-radius: 9px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 17px;
+    box-shadow: 0 1px 2px rgba(0, 102, 204, 0.25), inset 0 1px 0 rgba(255,255,255,0.2);
+  }
+
+  .nav-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .nav-btn {
+    width: 34px;
+    height: 34px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    border-radius: 8px;
+    color: var(--text-secondary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1;
+    transition: all 0.15s ease;
+    box-shadow: var(--shadow-btn);
+  }
+
+  .nav-btn:hover {
+    border-color: var(--border-strong);
+    background: #F8FAFC;
+    color: var(--text);
+  }
+
+  .today-btn {
+    height: 34px;
+    padding: 0 14px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text);
+    box-shadow: var(--shadow-btn);
+    transition: all 0.15s ease;
+  }
+
+  .today-btn:hover {
+    border-color: var(--border-strong);
+    background: #F8FAFC;
+  }
+
+  .current-date {
+    margin-left: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+    letter-spacing: -0.005em;
+  }
+
+  .current-date .day-name {
+    color: var(--text-secondary);
+    font-weight: 500;
+  }
+
+  .h-right {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .view-selector {
+    display: flex;
+    background: #F1F5F9;
+    border-radius: 9px;
+    padding: 3px;
+    gap: 2px;
+  }
+
+  .view-btn {
+    height: 28px;
+    padding: 0 14px;
+    border: none;
+    background: transparent;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    letter-spacing: -0.005em;
+    transition: all 0.15s ease;
+  }
+
+  .view-btn:hover { color: var(--text); }
+
+  .view-btn.active {
+    background: var(--bg);
+    color: var(--text);
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08), 0 0 0 0.5px rgba(15, 23, 42, 0.04);
+  }
+
+  .new-apt-btn {
+    height: 36px;
+    padding: 0 14px 0 12px;
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    letter-spacing: -0.005em;
+    box-shadow: 0 1px 2px rgba(0, 102, 204, 0.25), inset 0 1px 0 rgba(255,255,255,0.16);
+    transition: background 0.15s ease;
+  }
+
+  .new-apt-btn:hover { background: var(--primary-hover); }
+
+  .new-apt-btn .plus {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 16px;
+    font-size: 17px;
+    line-height: 1;
+    font-weight: 400;
+  }
+
+  /* ============ MAIN LAYOUT ============ */
+  .main {
+    display: grid;
+    grid-template-columns: 296px 1fr;
+    align-items: start;
+  }
+
+  /* ============ SIDEBAR ============ */
+  aside {
+    background: var(--sidebar-bg);
+    border-right: 1px solid var(--border);
+    padding: 20px;
+    min-height: calc(100vh - 64px);
+  }
+
+  /* Mini calendar */
+  .mini-cal {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    box-shadow: var(--shadow-card);
+  }
+
+  .mini-cal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+  }
+
+  .mini-cal-month {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+    letter-spacing: -0.01em;
+  }
+
+  .mini-cal-nav { display: flex; gap: 2px; }
+
+  .mini-nav-btn {
+    width: 24px;
+    height: 24px;
+    border: none;
+    background: transparent;
+    color: var(--text-tertiary);
+    border-radius: 5px;
+    font-size: 14px;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.15s ease;
+  }
+
+  .mini-nav-btn:hover { background: #F1F5F9; color: var(--text); }
+
+  .mini-cal-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 2px;
+  }
+
+  .mini-dow {
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--text-tertiary);
+    text-align: center;
+    padding: 4px 0 6px;
+    letter-spacing: 0.06em;
+  }
+
+  .mini-day {
+    aspect-ratio: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text);
+    border-radius: 7px;
+    position: relative;
+    cursor: pointer;
+    transition: background 0.12s ease;
+  }
+
+  .mini-day:hover { background: #F1F5F9; }
+  .mini-day.muted { color: var(--text-tertiary); font-weight: 400; }
+
+  .mini-day.today {
+    background: var(--primary);
+    color: white;
+    font-weight: 600;
+    box-shadow: 0 1px 2px rgba(0, 102, 204, 0.3);
+  }
+
+  .mini-day.has-apt::after {
+    content: '';
+    position: absolute;
+    bottom: 3px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: var(--primary);
+  }
+
+  .mini-day.today.has-apt::after { background: white; }
+
+  /* Upcoming */
+  .upcoming { margin-top: 24px; }
+
+  .section-label {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-tertiary);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 10px;
+    padding: 0 4px;
+  }
+
+  .upcoming-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .upcoming-card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 11px 12px;
+    display: flex;
+    gap: 10px;
+    align-items: stretch;
+    box-shadow: var(--shadow-card);
+    transition: all 0.15s ease;
+    cursor: pointer;
+  }
+
+  .upcoming-card:hover {
+    border-color: var(--border-strong);
+    transform: translateY(-1px);
+  }
+
+  .upcoming-marker {
+    width: 3px;
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+
+  .upcoming-body { flex: 1; min-width: 0; }
+
+  .upcoming-time {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    margin-bottom: 3px;
+    letter-spacing: 0.005em;
+  }
+
+  .upcoming-procedure {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 2px;
+    letter-spacing: -0.01em;
+    line-height: 1.3;
+  }
+
+  .upcoming-patient {
+    font-size: 12px;
+    color: var(--text-secondary);
+    line-height: 1.3;
+  }
+
+  /* ============ CALENDAR ============ */
+  .calendar {
+    background: var(--bg);
+    min-height: calc(100vh - 64px);
+  }
+
+  .day-header {
+    padding: 20px 32px 18px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+
+  .day-title {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: -0.025em;
+    line-height: 1.2;
+  }
+
+  .day-title .sub {
+    color: var(--text-tertiary);
+    font-weight: 500;
+    margin-left: 8px;
+    letter-spacing: -0.015em;
+  }
+
+  .day-meta {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 12px;
+    color: var(--text-secondary);
+  }
+
+  .day-meta strong {
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  .day-meta .dot {
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: var(--border-strong);
+  }
+
+  /* Time grid */
+  .grid-wrap {
+    padding: 20px 32px 40px 16px;
+  }
+
+  .time-grid {
+    display: grid;
+    grid-template-columns: 64px 1fr;
+    position: relative;
+  }
+
+  .time-col {
+    display: flex;
+    flex-direction: column;
+    padding-top: 0;
+  }
+
+  .time-label {
+    height: 96px;
+    padding-right: 12px;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--text-tertiary);
+    text-align: right;
+    line-height: 1;
+    letter-spacing: 0.02em;
+    transform: translateY(-6px);
+  }
+
+  .slots-col {
+    position: relative;
+    border-left: 1px solid var(--border);
+  }
+
+  .slot {
+    height: 48px;
+    border-bottom: 1px dashed var(--border-soft);
+  }
+
+  .slot:nth-child(even) {
+    border-bottom: 1px solid var(--border-soft);
+  }
+
+  /* Appointment blocks */
+  .apt {
+    position: absolute;
+    left: 12px;
+    right: 16px;
+    border-radius: 9px;
+    padding: 8px 12px;
+    overflow: hidden;
+    border-left: 3px solid;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    z-index: 2;
+  }
+
+  .apt:hover {
+    box-shadow: 0 4px 10px rgba(15, 23, 42, 0.08);
+    transform: translateY(-1px);
+  }
+
+  .apt-procedure {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 1.3;
+  }
+
+  .apt-patient {
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.3;
+    opacity: 0.78;
+  }
+
+  .apt-time {
+    font-size: 11px;
+    font-weight: 500;
+    margin-top: auto;
+    padding-top: 4px;
+    opacity: 0.7;
+    letter-spacing: 0.005em;
+  }
+
+  /* compact for 30-min appointments */
+  .apt.compact {
+    padding: 6px 12px;
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .apt.compact .apt-procedure { font-size: 12px; }
+  .apt.compact .apt-patient { font-size: 12px; font-weight: 500; }
+  .apt.compact .apt-time { margin-top: 0; padding-top: 0; margin-left: auto; flex-shrink: 0; }
+
+  .apt-green { background: var(--apt-green-bg); border-left-color: var(--apt-green-border); color: var(--apt-green-text); }
+  .apt-purple { background: var(--apt-purple-bg); border-left-color: var(--apt-purple-border); color: var(--apt-purple-text); }
+  .apt-orange { background: var(--apt-orange-bg); border-left-color: var(--apt-orange-border); color: var(--apt-orange-text); }
+  .apt-blue { background: var(--apt-blue-bg); border-left-color: var(--apt-blue-border); color: var(--apt-blue-text); }
+  .apt-teal { background: var(--apt-teal-bg); border-left-color: var(--apt-teal-border); color: var(--apt-teal-text); }
+
+  /* Now line — current time indicator at 1:20 PM */
+  .now-line {
+    position: absolute;
+    left: 0;
+    right: 16px;
+    height: 0;
+    border-top: 1.5px solid var(--red);
+    z-index: 6;
+    pointer-events: none;
+  }
+
+  .now-dot {
+    position: absolute;
+    left: -6px;
+    top: -6px;
+    width: 11px;
+    height: 11px;
+    background: var(--red);
+    border-radius: 50%;
+    box-shadow: 0 0 0 4px var(--red-soft);
+  }
+
+  .now-label {
+    position: absolute;
+    right: calc(100% + 10px);
+    top: -10px;
+    background: var(--red);
+    color: white;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 3px 6px;
+    border-radius: 4px;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+    box-shadow: 0 1px 2px rgba(225, 29, 72, 0.25);
+  }
+
+  /* small responsiveness — keep things from breaking on narrow screens */
+  @media (max-width: 1100px) {
+    .day-meta { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="h-left">
+    <div class="logo">
+      <div class="logo-mark">🦷</div>
+      <span>BrightSmile Dental</span>
+    </div>
+    <div class="nav-group">
+      <button class="nav-btn" aria-label="Previous week">‹</button>
+      <button class="nav-btn" aria-label="Next week">›</button>
+      <button class="today-btn">Today</button>
+      <span class="current-date"><span class="day-name">Thursday,</span> December 4, 2025</span>
+    </div>
+  </div>
+  <div class="h-right">
+    <div class="view-selector" role="tablist">
+      <button class="view-btn active">Day</button>
+      <button class="view-btn">Week</button>
+      <button class="view-btn">Month</button>
+    </div>
+    <button class="new-apt-btn"><span class="plus">+</span>New Appointment</button>
+  </div>
+</header>
+
+<div class="main">
+
+  <!-- ===== SIDEBAR ===== -->
+  <aside>
+    <div class="mini-cal">
+      <div class="mini-cal-header">
+        <div class="mini-cal-month">December 2025</div>
+        <div class="mini-cal-nav">
+          <button class="mini-nav-btn" aria-label="Previous month">‹</button>
+          <button class="mini-nav-btn" aria-label="Next month">›</button>
+        </div>
+      </div>
+      <div class="mini-cal-grid">
+        <div class="mini-dow">S</div>
+        <div class="mini-dow">M</div>
+        <div class="mini-dow">T</div>
+        <div class="mini-dow">W</div>
+        <div class="mini-dow">T</div>
+        <div class="mini-dow">F</div>
+        <div class="mini-dow">S</div>
+
+        <!-- Row 1: Nov 30 + Dec 1–6 -->
+        <div class="mini-day muted">30</div>
+        <div class="mini-day has-apt">1</div>
+        <div class="mini-day has-apt">2</div>
+        <div class="mini-day">3</div>
+        <div class="mini-day today has-apt">4</div>
+        <div class="mini-day has-apt">5</div>
+        <div class="mini-day">6</div>
+
+        <!-- Row 2: Dec 7–13 -->
+        <div class="mini-day">7</div>
+        <div class="mini-day has-apt">8</div>
+        <div class="mini-day has-apt">9</div>
+        <div class="mini-day">10</div>
+        <div class="mini-day has-apt">11</div>
+        <div class="mini-day has-apt">12</div>
+        <div class="mini-day">13</div>
+
+        <!-- Row 3: Dec 14–20 -->
+        <div class="mini-day">14</div>
+        <div class="mini-day has-apt">15</div>
+        <div class="mini-day has-apt">16</div>
+        <div class="mini-day">17</div>
+        <div class="mini-day has-apt">18</div>
+        <div class="mini-day">19</div>
+        <div class="mini-day">20</div>
+
+        <!-- Row 4: Dec 21–27 -->
+        <div class="mini-day">21</div>
+        <div class="mini-day">22</div>
+        <div class="mini-day has-apt">23</div>
+        <div class="mini-day">24</div>
+        <div class="mini-day">25</div>
+        <div class="mini-day">26</div>
+        <div class="mini-day">27</div>
+
+        <!-- Row 5: Dec 28–31 + Jan 1–3 -->
+        <div class="mini-day">28</div>
+        <div class="mini-day">29</div>
+        <div class="mini-day has-apt">30</div>
+        <div class="mini-day">31</div>
+        <div class="mini-day muted">1</div>
+        <div class="mini-day muted">2</div>
+        <div class="mini-day muted">3</div>
+      </div>
+    </div>
+
+    <div class="upcoming">
+      <div class="section-label">Upcoming</div>
+      <div class="upcoming-list">
+
+        <div class="upcoming-card">
+          <div class="upcoming-marker" style="background: var(--apt-blue-border);"></div>
+          <div class="upcoming-body">
+            <div class="upcoming-time">Today · 2:00 PM</div>
+            <div class="upcoming-procedure">Dental Cleaning</div>
+            <div class="upcoming-patient">Jeff Brady · Op. 2</div>
+          </div>
+        </div>
+
+        <div class="upcoming-card">
+          <div class="upcoming-marker" style="background: var(--apt-teal-border);"></div>
+          <div class="upcoming-body">
+            <div class="upcoming-time">Today · 3:30 PM</div>
+            <div class="upcoming-procedure">Teeth Whitening</div>
+            <div class="upcoming-patient">Anna Torres · Op. 1</div>
+          </div>
+        </div>
+
+        <div class="upcoming-card">
+          <div class="upcoming-marker" style="background: var(--apt-green-border);"></div>
+          <div class="upcoming-body">
+            <div class="upcoming-time">Tomorrow · 9:00 AM</div>
+            <div class="upcoming-procedure">Routine Check-up</div>
+            <div class="upcoming-patient">David Lee · Op. 3</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </aside>
+
+  <!-- ===== CALENDAR ===== -->
+  <section class="calendar">
+    <div class="day-header">
+      <div class="day-title">Thursday<span class="sub">December 4</span></div>
+      <div class="day-meta">
+        <span><strong>5</strong> appointments</span>
+        <span class="dot"></span>
+        <span><strong>5.0</strong> hrs scheduled</span>
+        <span class="dot"></span>
+        <span><strong>2</strong> open slots</span>
+      </div>
+    </div>
+
+    <div class="grid-wrap">
+      <div class="time-grid">
+
+        <!-- Time labels: each label is 96px tall (= 2 × 48px slots) so labels align to hour marks -->
+        <div class="time-col">
+          <div class="time-label">8 AM</div>
+          <div class="time-label">9 AM</div>
+          <div class="time-label">10 AM</div>
+          <div class="time-label">11 AM</div>
+          <div class="time-label">12 PM</div>
+          <div class="time-label">1 PM</div>
+          <div class="time-label">2 PM</div>
+          <div class="time-label">3 PM</div>
+          <div class="time-label">4 PM</div>
+          <div class="time-label">5 PM</div>
+        </div>
+
+        <!-- Slots column (20 × 48px = 960px) with appointments + now line overlaid -->
+        <div class="slots-col">
+          <!-- 20 half-hour slots: 8:00, 8:30, 9:00, ..., 5:30 -->
+          <div class="slot"></div><div class="slot"></div>
+          <div class="slot"></div><div class="slot"></div>
+          <div class="slot"></div><div class="slot"></div>
+          <div class="slot"></div><div class="slot"></div>
+          <div class="slot"></div><div class="slot"></div>
+          <div class="slot"></div><div class="slot"></div>
+          <div class="slot"></div><div class="slot"></div>
+          <div class="slot"></div><div class="slot"></div>
+          <div class="slot"></div><div class="slot"></div>
+          <div class="slot"></div><div class="slot"></div>
+
+          <!-- Appointment 1: 9:00–9:30 AM · Sarah Smith · Routine Check-up · green -->
+          <div class="apt apt-green compact" style="top: 96px; height: 48px;">
+            <div>
+              <span class="apt-procedure">Routine Check-up</span>
+              <span class="apt-patient"> · Sarah Smith</span>
+            </div>
+            <div class="apt-time">9:00 – 9:30 AM</div>
+          </div>
+
+          <!-- Appointment 2: 11:00 AM–1:00 PM · Sandra Green · Dental Implant · purple -->
+          <div class="apt apt-purple" style="top: 288px; height: 192px;">
+            <div class="apt-procedure">Dental Implant</div>
+            <div class="apt-patient">Sandra Green</div>
+            <div class="apt-time">11:00 AM – 1:00 PM · 2 hr</div>
+          </div>
+
+          <!-- Appointment 3: 1:00–2:00 PM · Maria Jordan · Toothache · orange -->
+          <div class="apt apt-orange" style="top: 480px; height: 96px;">
+            <div class="apt-procedure">Toothache</div>
+            <div class="apt-patient">Maria Jordan</div>
+            <div class="apt-time">1:00 – 2:00 PM</div>
+          </div>
+
+          <!-- Appointment 4: 2:00–3:00 PM · Jeff Brady · Dental Cleaning · blue -->
+          <div class="apt apt-blue" style="top: 576px; height: 96px;">
+            <div class="apt-procedure">Dental Cleaning</div>
+            <div class="apt-patient">Jeff Brady</div>
+            <div class="apt-time">2:00 – 3:00 PM</div>
+          </div>
+
+          <!-- Appointment 5: 3:30–4:00 PM · Anna Torres · Teeth Whitening · teal -->
+          <div class="apt apt-teal compact" style="top: 720px; height: 48px;">
+            <div>
+              <span class="apt-procedure">Teeth Whitening</span>
+              <span class="apt-patient"> · Anna Torres</span>
+            </div>
+            <div class="apt-time">3:30 – 4:00 PM</div>
+          </div>
+
+          <!-- Current time indicator: 1:20 PM
+               1:20 PM offset = 5h 20min from 8 AM = 320 min
+               At 48 px / 30 min → 320 × (48/30) = 512 px -->
+          <div class="now-line" style="top: 512px;">
+            <div class="now-label">1:20 PM</div>
+            <div class="now-dot"></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+</div>
+
+</body>
+</html>
